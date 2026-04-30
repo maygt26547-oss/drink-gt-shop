@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aztec PG Demo</title>
+<style>
+body{background:#111;color:#fff;font-family:sans-serif;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(5,70px);gap:6px;justify-content:center;margin:20px}
+.cell{width:70px;height:70px;background:#222;border:2px solid gold;font-size:28px;display:flex;align-items:center;justify-content:center}
+button{padding:10px 20px;font-size:18px;background:gold;border:none}
+</style>
+</head>
+<body>
+<h1>AZTEC PG DEMO</h1>
+<div>Credit: <span id="credit">10000</span> | Bet: <span id="bet">100</span> | Win: <span id="win">0</span> | x<span id="mul">1</span></div>
+<button onclick="spin()">SPIN</button>
+<div class="grid" id="grid"></div>
+
+<script>
+let credit=10000,bet=100,win=0,mul=1;
+const sym=["A","K","Q","J","10","🗿","👑","W","S"];
+
+function rand(){return sym[Math.floor(Math.random()*sym.length)]}
+
+function spin(){
+ if(credit<bet){alert("No credit");return;}
+ credit-=bet;win=0;mul=1;
+ let g=[];
+ for(let r=0;r<4;r++){
+  g[r]=[];
+  for(let c=0;c<5;c++) g[r][c]=rand();
+ }
+ draw(g);check(g);
+}
+
+function draw(g){
+ let d=document.getElementById("grid");d.innerHTML="";
+ g.forEach(r=>r.forEach(c=>{
+   let e=document.createElement("div");
+   e.className="cell"; e.innerText=c; d.appendChild(e);
+ }));
+}
+
+function check(g){
+ let match=0;
+ for(let r=0;r<4;r++){
+  if(g[r][0]==g[r][1]||g[r][1]=="W") match++;
+ }
+ if(match>=3){
+   win=bet*match*mul;
+   credit+=win;
+   mul++;
+ }
+ document.getElementById("credit").innerText=credit;
+ document.getElementById("win").innerText=win;
+ document.getElementById("mul").innerText=mul;
+}
+</script>
+</body>
+</html>
